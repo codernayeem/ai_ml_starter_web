@@ -7,6 +7,29 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                ignoreHtmlClass: 'tex2jax_ignore'
+            },
+            startup: {
+                ready: () => {
+                    console.log('MathJax is loaded and ready.');
+                    MathJax.startup.defaultReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         .slide-container {
             min-height: 100vh;
@@ -92,6 +115,13 @@
                 this.createDots();
                 this.loadSlide(1);
                 this.setupKeyboardNavigation();
+                
+                // Initialize MathJax when ready
+                if (window.MathJax) {
+                    MathJax.startup.promise.then(() => {
+                        console.log('MathJax is ready');
+                    });
+                }
             }
 
             async loadSlide(slideNumber) {
@@ -108,6 +138,11 @@
                         this.updateProgress();
                         this.updateNavigation();
                         this.updateDots();
+                        
+                        // Render MathJax equations
+                        if (window.MathJax && MathJax.typesetPromise) {
+                            MathJax.typesetPromise([slideContent]).catch((err) => console.log('MathJax error:', err));
+                        }
                     }, 150);
                     
                 } catch (error) {
