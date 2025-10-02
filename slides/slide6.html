@@ -1,0 +1,335 @@
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-5xl font-bold text-center text-gray-800 mb-12">
+        <i class="fas fa-cogs text-green-500 mr-4"></i>
+        Modeling Workflow
+    </h1>
+    
+    <!-- Workflow Overview -->
+    <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-flow-chart text-blue-500 mr-2"></i>
+            Complete ML Pipeline
+        </h2>
+        
+        <div class="flex flex-wrap justify-center items-center gap-4">
+            <div class="flex items-center">
+                <div class="p-4 bg-blue-100 rounded-lg text-center">
+                    <i class="fas fa-database text-2xl text-blue-600 mb-2"></i>
+                    <div class="text-sm font-semibold">Raw Data</div>
+                </div>
+                <i class="fas fa-arrow-right text-gray-400 mx-2"></i>
+            </div>
+            
+            <div class="flex items-center">
+                <div class="p-4 bg-orange-100 rounded-lg text-center">
+                    <i class="fas fa-broom text-2xl text-orange-600 mb-2"></i>
+                    <div class="text-sm font-semibold">Data Cleaning</div>
+                </div>
+                <i class="fas fa-arrow-right text-gray-400 mx-2"></i>
+            </div>
+            
+            <div class="flex items-center">
+                <div class="p-4 bg-purple-100 rounded-lg text-center">
+                    <i class="fas fa-tools text-2xl text-purple-600 mb-2"></i>
+                    <div class="text-sm font-semibold">Feature Engineering</div>
+                </div>
+                <i class="fas fa-arrow-right text-gray-400 mx-2"></i>
+            </div>
+            
+            <div class="flex items-center">
+                <div class="p-4 bg-yellow-100 rounded-lg text-center">
+                    <i class="fas fa-cut text-2xl text-yellow-600 mb-2"></i>
+                    <div class="text-sm font-semibold">Train/Test Split</div>
+                </div>
+                <i class="fas fa-arrow-right text-gray-400 mx-2"></i>
+            </div>
+            
+            <div class="flex items-center">
+                <div class="p-4 bg-green-100 rounded-lg text-center">
+                    <i class="fas fa-robot text-2xl text-green-600 mb-2"></i>
+                    <div class="text-sm font-semibold">Model Training</div>
+                </div>
+                <i class="fas fa-arrow-right text-gray-400 mx-2"></i>
+            </div>
+            
+            <div class="p-4 bg-red-100 rounded-lg text-center">
+                <i class="fas fa-chart-line text-2xl text-red-600 mb-2"></i>
+                <div class="text-sm font-semibold">Evaluation</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+        <!-- Data Splitting -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-cut text-yellow-500 mr-2"></i>
+                Data Splitting Strategies
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="p-4 bg-yellow-50 rounded-lg">
+                    <h3 class="font-bold text-yellow-700 mb-2">Train/Validation/Test Split</h3>
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="flex-1 h-6 bg-blue-400 rounded-l flex items-center justify-center text-white text-xs font-bold">
+                            Train (70%)
+                        </div>
+                        <div class="w-1/5 h-6 bg-green-400 flex items-center justify-center text-white text-xs font-bold">
+                            Val (15%)
+                        </div>
+                        <div class="w-1/5 h-6 bg-red-400 rounded-r flex items-center justify-center text-white text-xs font-bold">
+                            Test (15%)
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Standard split for model development</p>
+                </div>
+
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-700 mb-2">Cross-Validation</h3>
+                    <div class="grid grid-cols-5 gap-1 mb-2">
+                        <div class="h-6 bg-red-400 rounded flex items-center justify-center text-white text-xs">Val</div>
+                        <div class="h-6 bg-blue-400 rounded flex items-center justify-center text-white text-xs">Train</div>
+                        <div class="h-6 bg-blue-400 rounded flex items-center justify-center text-white text-xs">Train</div>
+                        <div class="h-6 bg-blue-400 rounded flex items-center justify-center text-white text-xs">Train</div>
+                        <div class="h-6 bg-blue-400 rounded flex items-center justify-center text-white text-xs">Train</div>
+                    </div>
+                    <p class="text-sm text-gray-600">5-Fold CV: Each fold serves as validation once</p>
+                </div>
+
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <h3 class="font-bold text-green-700 mb-2">Stratified Split</h3>
+                    <div class="text-sm text-gray-700">
+                        <p>Maintains class distribution across splits</p>
+                        <div class="mt-2 space-y-1">
+                            <div class="flex justify-between">
+                                <span>Train Class 0:</span>
+                                <span class="font-mono bg-white px-2 rounded">40%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Test Class 0:</span>
+                                <span class="font-mono bg-white px-2 rounded">40%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Selection -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-robot text-green-500 mr-2"></i>
+                Model Selection Guide
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-700 mb-2">Classification Models</h3>
+                    <div class="text-sm space-y-1">
+                        <div class="flex justify-between">
+                            <span>Logistic Regression:</span>
+                            <span class="text-xs text-gray-600">Linear, interpretable</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Random Forest:</span>
+                            <span class="text-xs text-gray-600">Robust, feature importance</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>XGBoost:</span>
+                            <span class="text-xs text-gray-600">High performance</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Neural Networks:</span>
+                            <span class="text-xs text-gray-600">Complex patterns</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <h3 class="font-bold text-green-700 mb-2">Regression Models</h3>
+                    <div class="text-sm space-y-1">
+                        <div class="flex justify-between">
+                            <span>Linear Regression:</span>
+                            <span class="text-xs text-gray-600">Simple, fast</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Ridge/Lasso:</span>
+                            <span class="text-xs text-gray-600">Regularized linear</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>SVR:</span>
+                            <span class="text-xs text-gray-600">Non-linear kernel</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Gradient Boosting:</span>
+                            <span class="text-xs text-gray-600">Tree-based ensemble</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-purple-50 rounded-lg">
+                    <h3 class="font-bold text-purple-700 mb-2">Model Complexity</h3>
+                    <div class="relative w-full h-16 bg-gradient-to-r from-green-200 via-yellow-200 to-red-200 rounded">
+                        <div class="absolute inset-0 flex items-center justify-between px-2 text-xs font-semibold">
+                            <span>Linear</span>
+                            <span>Tree</span>
+                            <span>Ensemble</span>
+                            <span>Deep Learning</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-600 mt-1">
+                        <span>Low complexity</span>
+                        <span>High complexity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Process -->
+    <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-graduation-cap text-indigo-500 mr-2"></i>
+            Training Process
+        </h2>
+        
+        <div class="grid md:grid-cols-4 gap-6">
+            <!-- Data Preprocessing -->
+            <div class="p-4 bg-indigo-50 rounded-lg">
+                <h3 class="font-bold text-indigo-700 mb-3">1. Preprocessing</h3>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Scaling:</strong> StandardScaler, MinMax
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Encoding:</strong> One-hot, Label encoding
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Imputation:</strong> Fill missing values
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Training -->
+            <div class="p-4 bg-blue-50 rounded-lg">
+                <h3 class="font-bold text-blue-700 mb-3">2. Model Training</h3>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Fit:</strong> model.fit(X_train, y_train)
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Parameters:</strong> Learning from data
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Convergence:</strong> Loss minimization
+                    </div>
+                </div>
+            </div>
+
+            <!-- Validation -->
+            <div class="p-4 bg-green-50 rounded-lg">
+                <h3 class="font-bold text-green-700 mb-3">3. Validation</h3>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Predict:</strong> model.predict(X_val)
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Metrics:</strong> Accuracy, RMSE, etc.
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Overfitting:</strong> Train vs Val performance
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Selection -->
+            <div class="p-4 bg-purple-50 rounded-lg">
+                <h3 class="font-bold text-purple-700 mb-3">4. Selection</h3>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Best Model:</strong> Highest validation score
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Final Test:</strong> Unbiased evaluation
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Deploy:</strong> Production ready
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bias-Variance Tradeoff -->
+    <div class="bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-balance-scale text-orange-500 mr-2"></i>
+            Bias-Variance Tradeoff
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- High Bias -->
+            <div class="p-4 bg-red-50 rounded-lg text-center">
+                <h3 class="font-bold text-red-700 mb-3">High Bias (Underfitting)</h3>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Symptoms:</strong> Poor train & validation performance
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Causes:</strong> Model too simple
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Solutions:</strong> More complex model, more features
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sweet Spot -->
+            <div class="p-4 bg-green-50 rounded-lg text-center">
+                <h3 class="font-bold text-green-700 mb-3">Good Balance</h3>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Symptoms:</strong> Good train & validation performance
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Generalization:</strong> Good test performance
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Goal:</strong> Optimal complexity
+                    </div>
+                </div>
+            </div>
+
+            <!-- High Variance -->
+            <div class="p-4 bg-blue-50 rounded-lg text-center">
+                <h3 class="font-bold text-blue-700 mb-3">High Variance (Overfitting)</h3>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Symptoms:</strong> Great train, poor validation
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Causes:</strong> Model too complex
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Solutions:</strong> Regularization, more data
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Visual representation -->
+        <div class="mt-6 flex justify-center">
+            <div class="relative w-80 h-20">
+                <div class="absolute inset-0 bg-gradient-to-r from-red-300 via-green-300 to-blue-300 rounded-lg"></div>
+                <div class="absolute inset-0 flex items-center justify-between px-4 text-sm font-semibold">
+                    <span>High Bias</span>
+                    <span>Optimal</span>
+                    <span>High Variance</span>
+                </div>
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2">
+                    <div class="w-4 h-4 bg-yellow-500 rounded-full border-2 border-white"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

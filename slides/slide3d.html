@@ -1,0 +1,264 @@
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-5xl font-bold text-center text-gray-800 mb-12">
+        <i class="fas fa-eye text-red-500 mr-4"></i>
+        Computer Vision
+    </h1>
+    
+    <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Dataset Example -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-images text-red-500 mr-2"></i>
+                Example Dataset: Animal Classification
+            </h2>
+            
+            <!-- Image Grid -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="text-center">
+                    <div class="w-full h-32 bg-gradient-to-br from-orange-200 to-orange-400 rounded-lg flex items-center justify-center mb-2">
+                        <i class="fas fa-cat text-4xl text-orange-700"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-semibold">Cat</span>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-full h-32 bg-gradient-to-br from-blue-200 to-blue-400 rounded-lg flex items-center justify-center mb-2">
+                        <i class="fas fa-dog text-4xl text-blue-700"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">Dog</span>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-full h-32 bg-gradient-to-br from-green-200 to-green-400 rounded-lg flex items-center justify-center mb-2">
+                        <i class="fas fa-dove text-4xl text-green-700"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold">Bird</span>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-full h-32 bg-gradient-to-br from-purple-200 to-purple-400 rounded-lg flex items-center justify-center mb-2">
+                        <i class="fas fa-fish text-4xl text-purple-700"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold">Fish</span>
+                </div>
+            </div>
+            
+            <!-- Dataset Info -->
+            <div class="bg-red-50 p-4 rounded-lg">
+                <h3 class="font-bold text-red-700 mb-2">Dataset Structure</h3>
+                <div class="text-sm text-gray-700 space-y-1">
+                    <p><strong>Images:</strong> 10,000 total (224x224 pixels, RGB)</p>
+                    <p><strong>Classes:</strong> 4 animals (Cat, Dog, Bird, Fish)</p>
+                    <p><strong>Split:</strong> 8,000 train / 2,000 test</p>
+                    <p><strong>Features (X):</strong> Pixel values (224×224×3 = 150,528 features)</p>
+                    <p><strong>Target (y):</strong> Animal class label</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CNN Architecture -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-network-wired text-blue-500 mr-2"></i>
+                CNN Architecture Example
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- Input Layer -->
+                <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                    <div class="w-12 h-12 bg-gray-400 rounded flex items-center justify-center text-white font-bold mr-4">IN</div>
+                    <div>
+                        <h3 class="font-semibold">Input Layer</h3>
+                        <p class="text-sm text-gray-600">224×224×3 (RGB image)</p>
+                    </div>
+                </div>
+                
+                <!-- Conv Layer 1 -->
+                <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                    <div class="w-12 h-12 bg-blue-500 rounded flex items-center justify-center text-white font-bold mr-4">C1</div>
+                    <div>
+                        <h3 class="font-semibold text-blue-700">Conv Layer 1</h3>
+                        <p class="text-sm text-gray-600">32 filters, 3×3 kernel → 222×222×32</p>
+                    </div>
+                </div>
+                
+                <!-- Pool Layer 1 -->
+                <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                    <div class="w-12 h-12 bg-green-500 rounded flex items-center justify-center text-white font-bold mr-4">P1</div>
+                    <div>
+                        <h3 class="font-semibold text-green-700">MaxPool 1</h3>
+                        <p class="text-sm text-gray-600">2×2 pool → 111×111×32</p>
+                    </div>
+                </div>
+                
+                <!-- Conv Layer 2 -->
+                <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                    <div class="w-12 h-12 bg-blue-600 rounded flex items-center justify-center text-white font-bold mr-4">C2</div>
+                    <div>
+                        <h3 class="font-semibold text-blue-700">Conv Layer 2</h3>
+                        <p class="text-sm text-gray-600">64 filters, 3×3 kernel → 109×109×64</p>
+                    </div>
+                </div>
+                
+                <!-- Pool Layer 2 -->
+                <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                    <div class="w-12 h-12 bg-green-600 rounded flex items-center justify-center text-white font-bold mr-4">P2</div>
+                    <div>
+                        <h3 class="font-semibold text-green-700">MaxPool 2</h3>
+                        <p class="text-sm text-gray-600">2×2 pool → 54×54×64</p>
+                    </div>
+                </div>
+                
+                <!-- Flatten -->
+                <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                    <div class="w-12 h-12 bg-purple-500 rounded flex items-center justify-center text-white font-bold mr-4">FL</div>
+                    <div>
+                        <h3 class="font-semibold text-purple-700">Flatten</h3>
+                        <p class="text-sm text-gray-600">→ 186,624 neurons</p>
+                    </div>
+                </div>
+                
+                <!-- Dense -->
+                <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                    <div class="w-12 h-12 bg-yellow-500 rounded flex items-center justify-center text-white font-bold mr-4">FC</div>
+                    <div>
+                        <h3 class="font-semibold text-yellow-700">Dense Layer</h3>
+                        <p class="text-sm text-gray-600">128 neurons + ReLU</p>
+                    </div>
+                </div>
+                
+                <!-- Output -->
+                <div class="flex items-center p-3 bg-red-50 rounded-lg">
+                    <div class="w-12 h-12 bg-red-500 rounded flex items-center justify-center text-white font-bold mr-4">OUT</div>
+                    <div>
+                        <h3 class="font-semibold text-red-700">Output Layer</h3>
+                        <p class="text-sm text-gray-600">4 classes (Softmax)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Computer Vision Metrics -->
+    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-chart-bar text-green-500 mr-2"></i>
+            Computer Vision Metrics
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Top-1 Accuracy -->
+            <div class="p-4 bg-blue-50 rounded-lg text-center">
+                <h3 class="font-bold text-blue-700 mb-2">Top-1 Accuracy</h3>
+                <div class="text-3xl font-bold text-blue-600 mb-2">92.3%</div>
+                <p class="text-sm text-gray-600">Correct predictions (highest probability)</p>
+            </div>
+
+            <!-- Top-5 Accuracy -->
+            <div class="p-4 bg-green-50 rounded-lg text-center">
+                <h3 class="font-bold text-green-700 mb-2">Top-5 Accuracy</h3>
+                <div class="text-3xl font-bold text-green-600 mb-2">99.1%</div>
+                <p class="text-sm text-gray-600">Correct class in top 5 predictions</p>
+            </div>
+
+            <!-- Precision -->
+            <div class="p-4 bg-purple-50 rounded-lg text-center">
+                <h3 class="font-bold text-purple-700 mb-2">mAP</h3>
+                <div class="text-3xl font-bold text-purple-600 mb-2">89.7%</div>
+                <p class="text-sm text-gray-600">Mean Average Precision</p>
+            </div>
+
+            <!-- F1 Score -->
+            <div class="p-4 bg-yellow-50 rounded-lg text-center">
+                <h3 class="font-bold text-yellow-700 mb-2">IoU</h3>
+                <div class="text-3xl font-bold text-yellow-600 mb-2">0.85</div>
+                <p class="text-sm text-gray-600">Intersection over Union</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confusion Matrix -->
+    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+            <i class="fas fa-th text-orange-500 mr-2"></i>
+            Confusion Matrix (4-Class)
+        </h2>
+        
+        <div class="flex justify-center">
+            <div class="grid grid-cols-5 gap-1 text-center text-sm">
+                <!-- Headers -->
+                <div class="p-2"></div>
+                <div class="p-2 font-bold bg-gray-100">Cat</div>
+                <div class="p-2 font-bold bg-gray-100">Dog</div>
+                <div class="p-2 font-bold bg-gray-100">Bird</div>
+                <div class="p-2 font-bold bg-gray-100">Fish</div>
+                
+                <!-- Cat row -->
+                <div class="p-2 font-bold bg-gray-100">Cat</div>
+                <div class="p-3 bg-green-100 border border-green-300 rounded font-bold text-green-700">470</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">15</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">8</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">7</div>
+                
+                <!-- Dog row -->
+                <div class="p-2 font-bold bg-gray-100">Dog</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">12</div>
+                <div class="p-3 bg-green-100 border border-green-300 rounded font-bold text-green-700">485</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">2</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">1</div>
+                
+                <!-- Bird row -->
+                <div class="p-2 font-bold bg-gray-100">Bird</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">5</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">3</div>
+                <div class="p-3 bg-green-100 border border-green-300 rounded font-bold text-green-700">490</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">2</div>
+                
+                <!-- Fish row -->
+                <div class="p-2 font-bold bg-gray-100">Fish</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">3</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">1</div>
+                <div class="p-3 bg-red-100 border border-red-300 rounded">6</div>
+                <div class="p-3 bg-green-100 border border-green-300 rounded font-bold text-green-700">490</div>
+            </div>
+        </div>
+        
+        <div class="mt-4 text-center text-sm text-gray-600">
+            Overall Accuracy: (470 + 485 + 490 + 490) / 2000 = 96.8%
+        </div>
+    </div>
+
+    <!-- Common CV Tasks -->
+    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+            <i class="fas fa-tasks text-indigo-500 mr-2"></i>
+            Common Computer Vision Tasks
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 bg-blue-50 rounded-lg text-center">
+                <i class="fas fa-tag text-2xl text-blue-500 mb-2"></i>
+                <h3 class="font-semibold text-blue-700">Classification</h3>
+                <p class="text-xs text-gray-600 mt-1">What's in the image?</p>
+            </div>
+            
+            <div class="p-4 bg-green-50 rounded-lg text-center">
+                <i class="fas fa-search text-2xl text-green-500 mb-2"></i>
+                <h3 class="font-semibold text-green-700">Object Detection</h3>
+                <p class="text-xs text-gray-600 mt-1">Where are objects?</p>
+            </div>
+            
+            <div class="p-4 bg-purple-50 rounded-lg text-center">
+                <i class="fas fa-cut text-2xl text-purple-500 mb-2"></i>
+                <h3 class="font-semibold text-purple-700">Segmentation</h3>
+                <p class="text-xs text-gray-600 mt-1">Pixel-level labeling</p>
+            </div>
+            
+            <div class="p-4 bg-yellow-50 rounded-lg text-center">
+                <i class="fas fa-user text-2xl text-yellow-500 mb-2"></i>
+                <h3 class="font-semibold text-yellow-700">Face Recognition</h3>
+                <p class="text-xs text-gray-600 mt-1">Identify individuals</p>
+            </div>
+        </div>
+    </div>
+</div>

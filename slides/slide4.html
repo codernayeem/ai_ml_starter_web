@@ -1,0 +1,240 @@
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-5xl font-bold text-center text-gray-800 mb-12">
+        <i class="fas fa-search text-blue-500 mr-4"></i>
+        Dataset Exploration & Cleaning
+    </h1>
+    
+    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+        <!-- Data Exploration -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-chart-pie text-blue-500 mr-2"></i>
+                Exploratory Data Analysis (EDA)
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-700 mb-2">Dataset Overview</h3>
+                    <div class="text-sm space-y-1">
+                        <div class="flex justify-between">
+                            <span>Total samples:</span>
+                            <span class="font-mono bg-white px-2 rounded">10,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Features:</span>
+                            <span class="font-mono bg-white px-2 rounded">25</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Missing values:</span>
+                            <span class="font-mono bg-white px-2 rounded">3.2%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Duplicates:</span>
+                            <span class="font-mono bg-white px-2 rounded">45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <h3 class="font-bold text-green-700 mb-2">Data Types</h3>
+                    <div class="text-sm space-y-1">
+                        <div class="flex justify-between">
+                            <span>Numerical:</span>
+                            <span class="font-mono bg-white px-2 rounded">18</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Categorical:</span>
+                            <span class="font-mono bg-white px-2 rounded">5</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>DateTime:</span>
+                            <span class="font-mono bg-white px-2 rounded">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-purple-50 rounded-lg">
+                    <h3 class="font-bold text-purple-700 mb-2">Target Distribution</h3>
+                    <div class="text-sm space-y-1">
+                        <div class="flex justify-between items-center">
+                            <span>Class 0:</span>
+                            <div class="flex items-center">
+                                <div class="w-16 h-2 bg-red-300 rounded mr-2"></div>
+                                <span class="font-mono bg-white px-2 rounded">40%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Class 1:</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-green-300 rounded mr-2"></div>
+                                <span class="font-mono bg-white px-2 rounded">60%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Cleaning Steps -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-broom text-orange-500 mr-2"></i>
+                Data Cleaning Pipeline
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="flex items-center p-3 bg-red-50 rounded-lg">
+                    <div class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</div>
+                    <div>
+                        <h3 class="font-semibold text-red-700">Handle Missing Values</h3>
+                        <p class="text-sm text-gray-600">Drop, impute (mean/median/mode), or fill</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-orange-50 rounded-lg">
+                    <div class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</div>
+                    <div>
+                        <h3 class="font-semibold text-orange-700">Remove Duplicates</h3>
+                        <p class="text-sm text-gray-600">Identify and remove identical rows</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                    <div class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">3</div>
+                    <div>
+                        <h3 class="font-semibold text-yellow-700">Handle Outliers</h3>
+                        <p class="text-sm text-gray-600">IQR method, Z-score, or domain knowledge</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">4</div>
+                    <div>
+                        <h3 class="font-semibold text-green-700">Data Type Conversion</h3>
+                        <p class="text-sm text-gray-600">Ensure correct formats (dates, categories)</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                    <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">5</div>
+                    <div>
+                        <h3 class="font-semibold text-blue-700">Normalize Text</h3>
+                        <p class="text-sm text-gray-600">Lowercase, remove special characters</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                    <div class="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">6</div>
+                    <div>
+                        <h3 class="font-semibold text-purple-700">Validate Consistency</h3>
+                        <p class="text-sm text-gray-600">Check for logical inconsistencies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Missing Values Strategies -->
+    <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-question-circle text-red-500 mr-2"></i>
+            Missing Values Handling Strategies
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Numerical -->
+            <div class="p-4 bg-blue-50 rounded-lg">
+                <h3 class="font-bold text-blue-700 mb-3">Numerical Features</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Mean Imputation:</strong> For normal distributions
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Median Imputation:</strong> For skewed distributions
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Forward Fill:</strong> For time series data
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorical -->
+            <div class="p-4 bg-green-50 rounded-lg">
+                <h3 class="font-bold text-green-700 mb-3">Categorical Features</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Mode Imputation:</strong> Most frequent category
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>New Category:</strong> "Unknown" or "Missing"
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Predictive:</strong> Use other features to predict
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced -->
+            <div class="p-4 bg-purple-50 rounded-lg">
+                <h3 class="font-bold text-purple-700 mb-3">Advanced Methods</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>KNN Imputation:</strong> Use similar samples
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>MICE:</strong> Multiple imputation
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Model-based:</strong> Train model to predict missing
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outlier Detection -->
+    <div class="bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i>
+            Outlier Detection Methods
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- IQR Method -->
+            <div class="p-4 bg-yellow-50 rounded-lg text-center">
+                <h3 class="font-bold text-yellow-700 mb-2">IQR Method</h3>
+                <div class="text-sm text-gray-700 mb-2">Q1 - 1.5×IQR or Q3 + 1.5×IQR</div>
+                <div class="bg-white p-2 rounded border font-mono text-xs">
+                    IQR = Q3 - Q1
+                </div>
+            </div>
+
+            <!-- Z-Score -->
+            <div class="p-4 bg-orange-50 rounded-lg text-center">
+                <h3 class="font-bold text-orange-700 mb-2">Z-Score</h3>
+                <div class="text-sm text-gray-700 mb-2">|Z| > 3 threshold</div>
+                <div class="bg-white p-2 rounded border font-mono text-xs">
+                    Z = (x - μ) / σ
+                </div>
+            </div>
+
+            <!-- Isolation Forest -->
+            <div class="p-4 bg-green-50 rounded-lg text-center">
+                <h3 class="font-bold text-green-700 mb-2">Isolation Forest</h3>
+                <div class="text-sm text-gray-700 mb-2">Tree-based anomaly detection</div>
+                <div class="bg-white p-2 rounded border text-xs">
+                    Unsupervised method
+                </div>
+            </div>
+
+            <!-- Local Outlier Factor -->
+            <div class="p-4 bg-blue-50 rounded-lg text-center">
+                <h3 class="font-bold text-blue-700 mb-2">LOF</h3>
+                <div class="text-sm text-gray-700 mb-2">Local density comparison</div>
+                <div class="bg-white p-2 rounded border text-xs">
+                    Neighborhood-based
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

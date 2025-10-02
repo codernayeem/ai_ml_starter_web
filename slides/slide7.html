@@ -1,0 +1,281 @@
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-5xl font-bold text-center text-gray-800 mb-12">
+        <i class="fas fa-sliders-h text-blue-500 mr-4"></i>
+        Hyperparameter Tuning & Ensembles
+    </h1>
+    
+    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+        <!-- Hyperparameter Tuning -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-sliders-h text-blue-500 mr-2"></i>
+                Hyperparameter Tuning Methods
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-700 mb-2">Grid Search</h3>
+                    <p class="text-sm text-gray-700 mb-2">Exhaustive search over parameter grid</p>
+                    <div class="bg-white p-3 rounded border font-mono text-xs">
+                        params = {'C': [0.1, 1, 10], 'gamma': [0.01, 0.1, 1]}
+                    </div>
+                    <div class="mt-2 text-xs text-gray-600">
+                        <span class="font-semibold">Pros:</span> Complete search<br>
+                        <span class="font-semibold">Cons:</span> Expensive for many parameters
+                    </div>
+                </div>
+
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <h3 class="font-bold text-green-700 mb-2">Random Search</h3>
+                    <p class="text-sm text-gray-700 mb-2">Random sampling from parameter space</p>
+                    <div class="bg-white p-3 rounded border font-mono text-xs">
+                        RandomizedSearchCV(n_iter=100)
+                    </div>
+                    <div class="mt-2 text-xs text-gray-600">
+                        <span class="font-semibold">Pros:</span> More efficient<br>
+                        <span class="font-semibold">Cons:</span> May miss optimal combinations
+                    </div>
+                </div>
+
+                <div class="p-4 bg-purple-50 rounded-lg">
+                    <h3 class="font-bold text-purple-700 mb-2">Bayesian Optimization</h3>
+                    <p class="text-sm text-gray-700 mb-2">Smart search using past results</p>
+                    <div class="bg-white p-3 rounded border font-mono text-xs">
+                        from skopt import BayesSearchCV
+                    </div>
+                    <div class="mt-2 text-xs text-gray-600">
+                        <span class="font-semibold">Pros:</span> Intelligent exploration<br>
+                        <span class="font-semibold">Cons:</span> More complex setup
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cross-Validation -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-sync text-green-500 mr-2"></i>
+                Cross-Validation Strategies
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="p-4 bg-yellow-50 rounded-lg">
+                    <h3 class="font-bold text-yellow-700 mb-2">K-Fold Cross-Validation</h3>
+                    <div class="grid grid-cols-5 gap-1 mb-2">
+                        <div class="h-8 bg-red-400 rounded flex items-center justify-center text-white text-xs font-bold">Val</div>
+                        <div class="h-8 bg-blue-400 rounded flex items-center justify-center text-white text-xs font-bold">Train</div>
+                        <div class="h-8 bg-blue-400 rounded flex items-center justify-center text-white text-xs font-bold">Train</div>
+                        <div class="h-8 bg-blue-400 rounded flex items-center justify-center text-white text-xs font-bold">Train</div>
+                        <div class="h-8 bg-blue-400 rounded flex items-center justify-center text-white text-xs font-bold">Train</div>
+                    </div>
+                    <p class="text-xs text-gray-600">Fold 1: First fold as validation, rest for training</p>
+                </div>
+
+                <div class="p-4 bg-orange-50 rounded-lg">
+                    <h3 class="font-bold text-orange-700 mb-2">Stratified K-Fold</h3>
+                    <div class="text-sm text-gray-700 mb-2">Maintains class distribution in each fold</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-2 bg-white rounded border">
+                            <strong>Training Fold:</strong><br>
+                            Class 0: 60%<br>
+                            Class 1: 40%
+                        </div>
+                        <div class="p-2 bg-white rounded border">
+                            <strong>Validation Fold:</strong><br>
+                            Class 0: 60%<br>
+                            Class 1: 40%
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-indigo-50 rounded-lg">
+                    <h3 class="font-bold text-indigo-700 mb-2">Time Series CV</h3>
+                    <div class="space-y-1">
+                        <div class="h-6 bg-blue-300 rounded flex items-center pl-2 text-xs">Train</div>
+                        <div class="h-6 bg-blue-400 rounded flex items-center pl-2 text-xs">Train → Val</div>
+                        <div class="h-6 bg-blue-500 rounded flex items-center pl-2 text-xs">Train → Val</div>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-2">No future data leakage</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ensemble Methods -->
+    <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-users text-purple-500 mr-2"></i>
+            Ensemble Methods
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Bagging -->
+            <div class="p-4 bg-green-50 rounded-lg">
+                <h3 class="font-bold text-green-700 mb-3 text-center">Bagging</h3>
+                <div class="text-center mb-3">
+                    <i class="fas fa-random text-3xl text-green-500"></i>
+                </div>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Bootstrap:</strong> Sample with replacement
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Parallel:</strong> Train models independently
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Average:</strong> Combine predictions
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Example:</strong> Random Forest
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boosting -->
+            <div class="p-4 bg-blue-50 rounded-lg">
+                <h3 class="font-bold text-blue-700 mb-3 text-center">Boosting</h3>
+                <div class="text-center mb-3">
+                    <i class="fas fa-arrow-up text-3xl text-blue-500"></i>
+                </div>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Sequential:</strong> Train models in sequence
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Focus:</strong> Learn from previous mistakes
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Weight:</strong> Weighted predictions
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Example:</strong> XGBoost, AdaBoost
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stacking -->
+            <div class="p-4 bg-purple-50 rounded-lg">
+                <h3 class="font-bold text-purple-700 mb-3 text-center">Stacking</h3>
+                <div class="text-center mb-3">
+                    <i class="fas fa-layer-group text-3xl text-purple-500"></i>
+                </div>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Base Models:</strong> Different algorithms
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Meta-Model:</strong> Learn how to combine
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Predictions:</strong> Use base model outputs
+                    </div>
+                    <div class="p-2 bg-white rounded border">
+                        <strong>Example:</strong> Logistic regression on predictions
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parameter Examples -->
+    <div class="bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-cog text-orange-500 mr-2"></i>
+            Common Hyperparameters by Algorithm
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Random Forest -->
+            <div class="p-4 bg-green-50 rounded-lg">
+                <h3 class="font-bold text-green-700 mb-3">Random Forest</h3>
+                <div class="text-sm space-y-1">
+                    <div class="flex justify-between">
+                        <span>n_estimators:</span>
+                        <span class="font-mono bg-white px-1 rounded">100-1000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>max_depth:</span>
+                        <span class="font-mono bg-white px-1 rounded">10-50</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>min_samples_split:</span>
+                        <span class="font-mono bg-white px-1 rounded">2-20</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>max_features:</span>
+                        <span class="font-mono bg-white px-1 rounded">auto, sqrt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XGBoost -->
+            <div class="p-4 bg-blue-50 rounded-lg">
+                <h3 class="font-bold text-blue-700 mb-3">XGBoost</h3>
+                <div class="text-sm space-y-1">
+                    <div class="flex justify-between">
+                        <span>learning_rate:</span>
+                        <span class="font-mono bg-white px-1 rounded">0.01-0.3</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>n_estimators:</span>
+                        <span class="font-mono bg-white px-1 rounded">100-1000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>max_depth:</span>
+                        <span class="font-mono bg-white px-1 rounded">3-10</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>subsample:</span>
+                        <span class="font-mono bg-white px-1 rounded">0.8-1.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVM -->
+            <div class="p-4 bg-purple-50 rounded-lg">
+                <h3 class="font-bold text-purple-700 mb-3">SVM</h3>
+                <div class="text-sm space-y-1">
+                    <div class="flex justify-between">
+                        <span>C:</span>
+                        <span class="font-mono bg-white px-1 rounded">0.1-100</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>kernel:</span>
+                        <span class="font-mono bg-white px-1 rounded">rbf, linear</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>gamma:</span>
+                        <span class="font-mono bg-white px-1 rounded">0.001-1</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>degree:</span>
+                        <span class="font-mono bg-white px-1 rounded">2-5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neural Network -->
+            <div class="p-4 bg-red-50 rounded-lg">
+                <h3 class="font-bold text-red-700 mb-3">Neural Network</h3>
+                <div class="text-sm space-y-1">
+                    <div class="flex justify-between">
+                        <span>hidden_layers:</span>
+                        <span class="font-mono bg-white px-1 rounded">1-5</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>neurons:</span>
+                        <span class="font-mono bg-white px-1 rounded">64-512</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>learning_rate:</span>
+                        <span class="font-mono bg-white px-1 rounded">1e-4-1e-2</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>dropout:</span>
+                        <span class="font-mono bg-white px-1 rounded">0.1-0.5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

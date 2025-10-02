@@ -1,0 +1,214 @@
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-5xl font-bold text-center text-gray-800 mb-12">
+        <i class="fas fa-comments text-purple-500 mr-4"></i>
+        Natural Language Processing (NLP)
+    </h1>
+    
+    <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Dataset Example -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-table text-purple-500 mr-2"></i>
+                Example Dataset: Movie Review Sentiment
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="border border-gray-300 rounded-lg overflow-hidden">
+                    <div class="bg-gray-50 p-3 border-b border-gray-300">
+                        <strong class="text-gray-700">Review Text</strong>
+                    </div>
+                    <div class="p-3">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start p-3 bg-green-50 rounded border-l-4 border-green-500">
+                                <div class="flex-1">
+                                    <p class="text-sm italic">"This movie was absolutely fantastic! Great acting and storyline."</p>
+                                </div>
+                                <div class="ml-4">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs font-semibold">Positive</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-start p-3 bg-red-50 rounded border-l-4 border-red-500">
+                                <div class="flex-1">
+                                    <p class="text-sm italic">"Terrible plot, boring characters. Waste of time."</p>
+                                </div>
+                                <div class="ml-4">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 rounded text-xs font-semibold">Negative</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-start p-3 bg-yellow-50 rounded border-l-4 border-yellow-500">
+                                <div class="flex-1">
+                                    <p class="text-sm italic">"It was okay, not great but not terrible either."</p>
+                                </div>
+                                <div class="ml-4">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded text-xs font-semibold">Neutral</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-start p-3 bg-green-50 rounded border-l-4 border-green-500">
+                                <div class="flex-1">
+                                    <p class="text-sm italic">"Amazing cinematography and excellent performances!"</p>
+                                </div>
+                                <div class="ml-4">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs font-semibold">Positive</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 p-4 bg-purple-50 rounded-lg">
+                <p class="text-sm text-gray-700">
+                    <strong>Features (X):</strong> Text content, word counts, sentiment words<br>
+                    <strong>Target (y):</strong> Sentiment (Positive/Negative/Neutral)
+                </p>
+            </div>
+        </div>
+
+        <!-- Text Processing Pipeline -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-cogs text-blue-500 mr-2"></i>
+                Text Processing Pipeline
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                    <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</div>
+                    <div>
+                        <h3 class="font-semibold text-blue-700">Text Cleaning</h3>
+                        <p class="text-sm text-gray-600">Remove special characters, convert to lowercase</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</div>
+                    <div>
+                        <h3 class="font-semibold text-green-700">Tokenization</h3>
+                        <p class="text-sm text-gray-600">Split text into individual words/tokens</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                    <div class="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">3</div>
+                    <div>
+                        <h3 class="font-semibold text-purple-700">Remove Stop Words</h3>
+                        <p class="text-sm text-gray-600">Filter out common words (the, and, is)</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                    <div class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">4</div>
+                    <div>
+                        <h3 class="font-semibold text-yellow-700">Vectorization</h3>
+                        <p class="text-sm text-gray-600">Convert text to numerical features (TF-IDF, Word2Vec)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NLP Metrics -->
+    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <i class="fas fa-chart-bar text-green-500 mr-2"></i>
+            NLP Classification Metrics
+        </h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Accuracy -->
+            <div class="p-4 bg-blue-50 rounded-lg text-center">
+                <h3 class="font-bold text-blue-700 mb-2">Accuracy</h3>
+                <div class="text-3xl font-bold text-blue-600 mb-2">87.5%</div>
+                <p class="text-sm text-gray-600">Overall correct predictions</p>
+            </div>
+
+            <!-- Precision -->
+            <div class="p-4 bg-green-50 rounded-lg text-center">
+                <h3 class="font-bold text-green-700 mb-2">Precision</h3>
+                <div class="text-3xl font-bold text-green-600 mb-2">89.2%</div>
+                <p class="text-sm text-gray-600">Positive predictions that were correct</p>
+            </div>
+
+            <!-- Recall -->
+            <div class="p-4 bg-purple-50 rounded-lg text-center">
+                <h3 class="font-bold text-purple-700 mb-2">Recall</h3>
+                <div class="text-3xl font-bold text-purple-600 mb-2">84.7%</div>
+                <p class="text-sm text-gray-600">Actual positives that were caught</p>
+            </div>
+
+            <!-- F1 Score -->
+            <div class="p-4 bg-yellow-50 rounded-lg text-center">
+                <h3 class="font-bold text-yellow-700 mb-2">F1 Score</h3>
+                <div class="text-3xl font-bold text-yellow-600 mb-2">86.9%</div>
+                <p class="text-sm text-gray-600">Balance of precision and recall</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Examples -->
+    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+            <i class="fas fa-word text-indigo-500 mr-2"></i>
+            Common NLP Features
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="p-4 bg-indigo-50 rounded-lg">
+                <h3 class="font-bold text-indigo-700 mb-3">Bag of Words</h3>
+                <div class="text-sm space-y-1">
+                    <div class="flex justify-between">
+                        <span>"fantastic"</span>
+                        <span class="font-mono bg-white px-2 rounded">3</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>"terrible"</span>
+                        <span class="font-mono bg-white px-2 rounded">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>"movie"</span>
+                        <span class="font-mono bg-white px-2 rounded">5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-pink-50 rounded-lg">
+                <h3 class="font-bold text-pink-700 mb-3">Sentiment Scores</h3>
+                <div class="text-sm space-y-1">
+                    <div class="flex justify-between">
+                        <span>Positive words</span>
+                        <span class="font-mono bg-white px-2 rounded">12</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Negative words</span>
+                        <span class="font-mono bg-white px-2 rounded">2</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Sentiment score</span>
+                        <span class="font-mono bg-white px-2 rounded">0.8</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-teal-50 rounded-lg">
+                <h3 class="font-bold text-teal-700 mb-3">Text Statistics</h3>
+                <div class="text-sm space-y-1">
+                    <div class="flex justify-between">
+                        <span>Word count</span>
+                        <span class="font-mono bg-white px-2 rounded">45</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Avg word length</span>
+                        <span class="font-mono bg-white px-2 rounded">5.2</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Exclamations</span>
+                        <span class="font-mono bg-white px-2 rounded">3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,205 @@
+<div class="max-w-6xl mx-auto">
+    <h1 class="text-5xl font-bold text-center text-gray-800 mb-12">
+        <i class="fas fa-chart-line text-green-500 mr-4"></i>
+        Regression Problem
+    </h1>
+    
+    <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Dataset Example -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-table text-green-500 mr-2"></i>
+                Example Dataset: House Price Prediction
+            </h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm border-collapse border border-gray-300 table-hover">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="border border-gray-300 px-3 py-2 text-left">Size (sqft)</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left">Bedrooms</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left">Age (years)</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left font-bold text-green-600">Price (y)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border border-gray-300 px-3 py-2">1200</td>
+                            <td class="border border-gray-300 px-3 py-2">2</td>
+                            <td class="border border-gray-300 px-3 py-2">15</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">$245,000</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-300 px-3 py-2">2500</td>
+                            <td class="border border-gray-300 px-3 py-2">4</td>
+                            <td class="border border-gray-300 px-3 py-2">5</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">$485,000</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-300 px-3 py-2">800</td>
+                            <td class="border border-gray-300 px-3 py-2">1</td>
+                            <td class="border border-gray-300 px-3 py-2">25</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">$180,000</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-300 px-3 py-2">3200</td>
+                            <td class="border border-gray-300 px-3 py-2">5</td>
+                            <td class="border border-gray-300 px-3 py-2">2</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">$650,000</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-300 px-3 py-2">1800</td>
+                            <td class="border border-gray-300 px-3 py-2">3</td>
+                            <td class="border border-gray-300 px-3 py-2">10</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">$320,000</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-300 px-3 py-2">1500</td>
+                            <td class="border border-gray-300 px-3 py-2">3</td>
+                            <td class="border border-gray-300 px-3 py-2">8</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">$295,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-4 p-4 bg-green-50 rounded-lg">
+                <p class="text-sm text-gray-700">
+                    <strong>Features (X):</strong> Size, Bedrooms, Age<br>
+                    <strong>Target (y):</strong> Price (continuous value)
+                </p>
+            </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-chart-bar text-blue-500 mr-2"></i>
+                Regression Metrics
+            </h2>
+            
+            <div class="space-y-6">
+                <!-- MAE -->
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-700 mb-2">Mean Absolute Error (MAE)</h3>
+                    <p class="text-sm text-gray-700 mb-2">Average absolute difference between predictions and actual values</p>
+                    <div class="bg-white p-3 rounded border font-mono text-sm">
+                        MAE = (1/n) × Σ|y_true - y_pred|
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">Example: MAE = $15,000 means predictions are off by $15K on average</p>
+                </div>
+
+                <!-- RMSE -->
+                <div class="p-4 bg-purple-50 rounded-lg">
+                    <h3 class="font-bold text-purple-700 mb-2">Root Mean Square Error (RMSE)</h3>
+                    <p class="text-sm text-gray-700 mb-2">Square root of average squared differences</p>
+                    <div class="bg-white p-3 rounded border font-mono text-sm">
+                        RMSE = √[(1/n) × Σ(y_true - y_pred)²]
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">Penalizes larger errors more heavily than MAE</p>
+                </div>
+
+                <!-- R² Score -->
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <h3 class="font-bold text-green-700 mb-2">R² Score (Coefficient of Determination)</h3>
+                    <p class="text-sm text-gray-700 mb-2">Proportion of variance explained by the model</p>
+                    <div class="bg-white p-3 rounded border font-mono text-sm">
+                        R² = 1 - (SS_res / SS_tot)
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">Range: 0-1 (higher is better). 0.8 means model explains 80% of variance</p>
+                </div>
+
+                <!-- MAPE -->
+                <div class="p-4 bg-yellow-50 rounded-lg">
+                    <h3 class="font-bold text-yellow-700 mb-2">Mean Absolute Percentage Error (MAPE)</h3>
+                    <p class="text-sm text-gray-700 mb-2">Average percentage error</p>
+                    <div class="bg-white p-3 rounded border font-mono text-sm">
+                        MAPE = (100/n) × Σ|((y_true - y_pred) / y_true)|
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">Example: MAPE = 5% means predictions are 5% off on average</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visualization -->
+    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+            <i class="fas fa-chart-scatter text-orange-500 mr-2"></i>
+            Prediction vs Actual Scatter Plot
+        </h2>
+        
+        <div class="flex justify-center">
+            <div class="relative w-96 h-64 bg-gray-50 border rounded-lg p-4">
+                <canvas id="regressionChart" width="300" height="200"></canvas>
+            </div>
+        </div>
+        
+        <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm">
+            <div class="p-3 bg-blue-50 rounded">
+                <div class="font-bold text-blue-600">MAE</div>
+                <div class="text-gray-700">$18,500</div>
+            </div>
+            <div class="p-3 bg-purple-50 rounded">
+                <div class="font-bold text-purple-600">RMSE</div>
+                <div class="text-gray-700">$24,200</div>
+            </div>
+            <div class="p-3 bg-green-50 rounded">
+                <div class="font-bold text-green-600">R²</div>
+                <div class="text-gray-700">0.87</div>
+            </div>
+            <div class="p-3 bg-yellow-50 rounded">
+                <div class="font-bold text-yellow-600">MAPE</div>
+                <div class="text-gray-700">6.2%</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('regressionChart');
+    if (ctx) {
+        new Chart(ctx.getContext('2d'), {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Predictions vs Actual',
+                    data: [
+                        {x: 245000, y: 250000},
+                        {x: 485000, y: 470000},
+                        {x: 180000, y: 185000},
+                        {x: 650000, y: 635000},
+                        {x: 320000, y: 305000},
+                        {x: 295000, y: 300000}
+                    ],
+                    backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Actual Price ($)'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Predicted Price ($)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
