@@ -44,7 +44,7 @@
         <!-- Navigation -->
         <div class="flex justify-between items-center p-6 bg-white shadow-lg">
             <div class="flex items-center space-x-4">
-                <span id="slideCounter" class="text-sm text-gray-600">1 / 14</span>
+                <span id="slideCounter" class="text-sm text-gray-600">1 / 15</span>
                 <div class="flex space-x-1">
                     <div id="slideDots" class="flex space-x-2">
                         <!-- Dots will be generated dynamically -->
@@ -69,15 +69,16 @@
         class SlidePresentation {
             constructor() {
                 this.currentSlide = 1;
-                this.totalSlides = 14;
+                this.totalSlides = 15;
                 this.slides = [
                     'slide1.html',
                     'slide2.html',
-                    'slide3a.html',
-                    'slide3b.html',
-                    'slide3c.html',
-                    'slide3d.html',
-                    'slide3e.html',
+                    'slide3a.html',     // Binary Classification
+                    'slide3b.html',     // Multiclass Classification  
+                    'slide3c_new.html', // Regression
+                    'slide3c.html',     // NLP
+                    'slide3d.html',     // Computer Vision
+                    'slide3e.html',     // LLM
                     'slide4.html',
                     'slide5.html',
                     'slide6.html',

@@ -99,34 +99,59 @@
                 </div>
 
                 <div class="p-4 bg-yellow-50 rounded-lg">
-                    <h3 class="font-bold text-yellow-700 mb-2">Example: Color Encoding</h3>
-                    <div class="text-xs">
-                        <table class="w-full border border-gray-300">
-                            <thead class="bg-gray-100">
-                                <tr>
-                                    <th class="border border-gray-300 p-1">Original</th>
-                                    <th class="border border-gray-300 p-1">One-Hot</th>
-                                    <th class="border border-gray-300 p-1">Label</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="border border-gray-300 p-1">Red</td>
-                                    <td class="border border-gray-300 p-1">[1,0,0]</td>
-                                    <td class="border border-gray-300 p-1">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="border border-gray-300 p-1">Blue</td>
-                                    <td class="border border-gray-300 p-1">[0,1,0]</td>
-                                    <td class="border border-gray-300 p-1">1</td>
-                                </tr>
-                                <tr>
-                                    <td class="border border-gray-300 p-1">Green</td>
-                                    <td class="border border-gray-300 p-1">[0,0,1]</td>
-                                    <td class="border border-gray-300 p-1">2</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <h3 class="font-bold text-yellow-700 mb-2">One-Hot Encoding Example</h3>
+                    <div class="text-xs space-y-3">
+                        <div class="bg-white p-3 rounded border">
+                            <div class="font-mono mb-2">
+                                <span class="text-blue-600">import</span> pandas <span class="text-blue-600">as</span> pd<br>
+                                <span class="text-green-600"># Original DataFrame</span><br>
+                                df = pd.DataFrame({'color': ['red', 'blue', 'green', 'red']})<br>
+                                <span class="text-green-600"># One-hot encoding</span><br>
+                                pd.get_dummies(df, columns=['color'])
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <strong>Before:</strong>
+                                <table class="w-full text-xs border border-gray-300 mt-1">
+                                    <tr class="bg-gray-100"><th class="border border-gray-300 p-1">color</th></tr>
+                                    <tr><td class="border border-gray-300 p-1">red</td></tr>
+                                    <tr><td class="border border-gray-300 p-1">blue</td></tr>
+                                    <tr><td class="border border-gray-300 p-1">green</td></tr>
+                                    <tr><td class="border border-gray-300 p-1">red</td></tr>
+                                </table>
+                            </div>
+                            <div>
+                                <strong>After:</strong>
+                                <table class="w-full text-xs border border-gray-300 mt-1">
+                                    <tr class="bg-gray-100">
+                                        <th class="border border-gray-300 p-1">color_blue</th>
+                                        <th class="border border-gray-300 p-1">color_green</th>
+                                        <th class="border border-gray-300 p-1">color_red</th>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                        <td class="border border-gray-300 p-1">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-1">1</td>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                        <td class="border border-gray-300 p-1">1</td>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                        <td class="border border-gray-300 p-1">0</td>
+                                        <td class="border border-gray-300 p-1">1</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

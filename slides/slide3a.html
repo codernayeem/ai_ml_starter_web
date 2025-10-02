@@ -1,7 +1,7 @@
 <div class="max-w-6xl mx-auto">
     <h1 class="text-5xl font-bold text-center text-gray-800 mb-12">
         <i class="fas fa-tags text-blue-500 mr-4"></i>
-        Classification Problem
+        Binary Classification Problem
     </h1>
     
     <div class="grid lg:grid-cols-2 gap-8">
@@ -10,48 +10,55 @@
             <h2 class="text-2xl font-bold text-gray-800 mb-4">
                 <i class="fas fa-table text-blue-500 mr-2"></i>
                 Example Dataset: Email Classification
+                <code class="text-sm bg-gray-100 px-2 py-1 rounded ml-2">sklearn.datasets</code>
             </h2>
             
             <div class="overflow-x-auto">
                 <table class="w-full text-sm border-collapse border border-gray-300 table-hover">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="border border-gray-300 px-3 py-2 text-left">Email Length</th>
-                            <th class="border border-gray-300 px-3 py-2 text-left">Has Links</th>
-                            <th class="border border-gray-300 px-3 py-2 text-left">Caps Ratio</th>
-                            <th class="border border-gray-300 px-3 py-2 text-left font-bold text-blue-600">Label (y)</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left">Email Length (X₁)</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left">Has Links (X₂)</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left">Caps Ratio (X₃)</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left font-bold text-blue-600">y_true</th>
+                            <th class="border border-gray-300 px-3 py-2 text-left font-bold text-purple-600">y_pred</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td class="border border-gray-300 px-3 py-2">150</td>
-                            <td class="border border-gray-300 px-3 py-2">No</td>
+                            <td class="border border-gray-300 px-3 py-2">0</td>
                             <td class="border border-gray-300 px-3 py-2">0.05</td>
-                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">Ham</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">0 (Ham)</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">0.12</td>
                         </tr>
                         <tr>
                             <td class="border border-gray-300 px-3 py-2">45</td>
-                            <td class="border border-gray-300 px-3 py-2">Yes</td>
+                            <td class="border border-gray-300 px-3 py-2">1</td>
                             <td class="border border-gray-300 px-3 py-2">0.80</td>
-                            <td class="border border-gray-300 px-3 py-2 font-semibold text-red-600">Spam</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-red-600">1 (Spam)</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-red-600">0.89</td>
                         </tr>
                         <tr>
                             <td class="border border-gray-300 px-3 py-2">300</td>
-                            <td class="border border-gray-300 px-3 py-2">No</td>
+                            <td class="border border-gray-300 px-3 py-2">0</td>
                             <td class="border border-gray-300 px-3 py-2">0.02</td>
-                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">Ham</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">0 (Ham)</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">0.08</td>
                         </tr>
                         <tr>
                             <td class="border border-gray-300 px-3 py-2">25</td>
-                            <td class="border border-gray-300 px-3 py-2">Yes</td>
+                            <td class="border border-gray-300 px-3 py-2">1</td>
                             <td class="border border-gray-300 px-3 py-2">0.65</td>
-                            <td class="border border-gray-300 px-3 py-2 font-semibold text-red-600">Spam</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-red-600">1 (Spam)</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-red-600">0.78</td>
                         </tr>
                         <tr>
                             <td class="border border-gray-300 px-3 py-2">200</td>
-                            <td class="border border-gray-300 px-3 py-2">No</td>
+                            <td class="border border-gray-300 px-3 py-2">0</td>
                             <td class="border border-gray-300 px-3 py-2">0.10</td>
-                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">Ham</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">0 (Ham)</td>
+                            <td class="border border-gray-300 px-3 py-2 font-semibold text-green-600">0.25</td>
                         </tr>
                     </tbody>
                 </table>
@@ -60,7 +67,7 @@
             <div class="mt-4 p-4 bg-blue-50 rounded-lg">
                 <p class="text-sm text-gray-700">
                     <strong>Features (X):</strong> Email Length, Has Links, Caps Ratio<br>
-                    <strong>Target (y):</strong> Ham/Spam (2 classes)
+                    <strong>Target (y):</strong> 0=Ham, 1=Spam (Binary Classification)
                 </p>
             </div>
         </div>
@@ -69,16 +76,27 @@
         <div class="bg-white p-6 rounded-xl shadow-lg">
             <h2 class="text-2xl font-bold text-gray-800 mb-4">
                 <i class="fas fa-chart-bar text-green-500 mr-2"></i>
-                Classification Metrics
+                Binary Classification Metrics
+                <code class="text-sm bg-gray-100 px-2 py-1 rounded ml-2">sklearn.metrics</code>
             </h2>
             
             <div class="space-y-6">
+                <!-- Log Loss -->
+                <div class="p-4 bg-red-50 rounded-lg">
+                    <h3 class="font-bold text-red-700 mb-2">Log Loss (Binary Cross-Entropy)</h3>
+                    <p class="text-sm text-gray-700 mb-2">Measures prediction confidence</p>
+                    <div class="bg-white p-3 rounded border text-center">
+                        <div class="text-lg mb-2">$$\text{LogLoss} = -\frac{1}{n}\sum_{i=1}^{n} [y_i \log(\hat{p}_i) + (1-y_i) \log(1-\hat{p}_i)]$$</div>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">Lower is better. Heavily penalizes confident wrong predictions</p>
+                </div>
+
                 <!-- Accuracy -->
                 <div class="p-4 bg-green-50 rounded-lg">
                     <h3 class="font-bold text-green-700 mb-2">Accuracy</h3>
                     <p class="text-sm text-gray-700 mb-2">Percentage of correct predictions</p>
-                    <div class="bg-white p-3 rounded border font-mono text-sm">
-                        Accuracy = (TP + TN) / (TP + TN + FP + FN)
+                    <div class="bg-white p-3 rounded border text-center">
+                        <div class="text-lg mb-2">$$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$</div>
                     </div>
                     <p class="text-xs text-gray-600 mt-1">Example: 85% accuracy means 85 out of 100 predictions are correct</p>
                 </div>
@@ -87,22 +105,22 @@
                 <div class="p-4 bg-blue-50 rounded-lg">
                     <h3 class="font-bold text-blue-700 mb-2">Precision & Recall</h3>
                     <div class="space-y-2">
-                        <div class="bg-white p-2 rounded border font-mono text-xs">
-                            Precision = TP / (TP + FP)
+                        <div class="bg-white p-2 rounded border text-center">
+                            <div class="text-sm mb-1">$$\text{Precision} = \frac{TP}{TP + FP}$$</div>
                         </div>
-                        <div class="bg-white p-2 rounded border font-mono text-xs">
-                            Recall = TP / (TP + FN)
+                        <div class="bg-white p-2 rounded border text-center">
+                            <div class="text-sm mb-1">$$\text{Recall} = \frac{TP}{TP + FN}$$</div>
                         </div>
                     </div>
-                    <p class="text-xs text-gray-600 mt-1">Precision: Of predicted spam, how many are actually spam?<br>Recall: Of actual spam, how many did we catch?</p>
+                    <p class="text-xs text-gray-600 mt-1">Precision: How many predicted spam are actually spam?<br>Recall: How many actual spam emails were caught?</p>
                 </div>
 
                 <!-- F1 Score -->
                 <div class="p-4 bg-purple-50 rounded-lg">
                     <h3 class="font-bold text-purple-700 mb-2">F1 Score</h3>
                     <p class="text-sm text-gray-700 mb-2">Harmonic mean of precision and recall</p>
-                    <div class="bg-white p-3 rounded border font-mono text-sm">
-                        F1 = 2 × (Precision × Recall) / (Precision + Recall)
+                    <div class="bg-white p-3 rounded border text-center">
+                        <div class="text-lg mb-2">$$F_1 = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}$$</div>
                     </div>
                     <p class="text-xs text-gray-600 mt-1">Balances precision and recall - good for imbalanced datasets</p>
                 </div>
@@ -114,39 +132,60 @@
     <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
         <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
             <i class="fas fa-th text-yellow-500 mr-2"></i>
-            Confusion Matrix Example
+            Binary Confusion Matrix Example
+            <code class="text-sm bg-gray-100 px-2 py-1 rounded ml-2">sklearn.metrics.confusion_matrix</code>
         </h2>
         
         <div class="flex justify-center">
             <div class="grid grid-cols-3 gap-1 text-center">
                 <div class="p-2"></div>
-                <div class="p-2 font-bold bg-gray-100">Predicted Ham</div>
-                <div class="p-2 font-bold bg-gray-100">Predicted Spam</div>
+                <div class="p-2 font-bold bg-gray-100">Predicted Ham (0)</div>
+                <div class="p-2 font-bold bg-gray-100">Predicted Spam (1)</div>
                 
-                <div class="p-2 font-bold bg-gray-100">Actual Ham</div>
+                <div class="p-2 font-bold bg-gray-100">Actual Ham (0)</div>
                 <div class="p-4 bg-green-100 border border-green-300 rounded">
                     <div class="font-bold text-green-700">85</div>
-                    <div class="text-xs text-gray-600">True Negative</div>
+                    <div class="text-xs text-gray-600">True Negative (TN)</div>
                 </div>
                 <div class="p-4 bg-red-100 border border-red-300 rounded">
                     <div class="font-bold text-red-700">5</div>
-                    <div class="text-xs text-gray-600">False Positive</div>
+                    <div class="text-xs text-gray-600">False Positive (FP)</div>
                 </div>
                 
-                <div class="p-2 font-bold bg-gray-100">Actual Spam</div>
+                <div class="p-2 font-bold bg-gray-100">Actual Spam (1)</div>
                 <div class="p-4 bg-red-100 border border-red-300 rounded">
                     <div class="font-bold text-red-700">8</div>
-                    <div class="text-xs text-gray-600">False Negative</div>
+                    <div class="text-xs text-gray-600">False Negative (FN)</div>
                 </div>
                 <div class="p-4 bg-green-100 border border-green-300 rounded">
                     <div class="font-bold text-green-700">92</div>
-                    <div class="text-xs text-gray-600">True Positive</div>
+                    <div class="text-xs text-gray-600">True Positive (TP)</div>
                 </div>
             </div>
         </div>
         
-        <div class="mt-4 text-center text-sm text-gray-600">
-            Accuracy = (85 + 92) / 190 = 93.2%
+        <div class="mt-4 text-center space-y-2">
+            <div class="text-sm text-gray-600">
+                <strong>Accuracy:</strong> (85 + 92) / 190 = 93.2%
+            </div>
+            <div class="text-sm text-gray-600">
+                <strong>Precision:</strong> 92 / (92 + 5) = 94.8%
+            </div>
+            <div class="text-sm text-gray-600">
+                <strong>Recall:</strong> 92 / (92 + 8) = 92.0%
+            </div>
         </div>
     </div>
 </div>
+
+<!-- Add MathJax for LaTeX rendering -->
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
+</script>
