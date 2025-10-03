@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datathon & AI/ML Overview - Complete Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                ignoreHtmlClass: 'tex2jax_ignore'
+            },
+            startup: {
+                ready: () => {
+                    console.log('MathJax is loaded and ready.');
+                    MathJax.startup.defaultReady();
+                    // Load all slides after MathJax is ready
+                    loadAllSlides();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        @media print {
+            .slide-container {
+                page-break-after: always;
+                min-height: 100vh;
+                padding: 20px;
+            }
+            .slide-container:last-child {
+                page-break-after: avoid;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        .slide-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100">
+    <!-- Loading indicator -->
+    <div id="loading" class="loading">
+        <h2 class="text-2xl font-bold text-blue-600 mb-4">Loading All Slides for PDF Export...</h2>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+        <p class="mt-4 text-gray-600">Please wait while all slides are loaded with LaTeX equations...</p>
+    </div>
+    
+    <!-- Container for all slides -->
+    <div id="allSlides" style="display: none;">
+        <!-- Slides will be loaded here -->
+    </div>
+    
+    <!-- Print instructions -->
+	<div id="printInstructions"></div>
+    <!--
+	<div id="printInstructions" class="no-print fixed top-4 right-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded" style="display: none;">
+        <strong>Ready for PDF!</strong><br>
+        Press <kbd>Ctrl+P</kbd> (Windows) or <kbd>Cmd+P</kbd> (Mac) to print as PDF
+    </div>
+	-->
+ 
+    <script>
+        const slides = [
+            'slide1.html',
+            'slide2.html', 
+            'slide3a.html',
+            'slide3b.html',
+            'slide3c_new.html',
+            'slide4.html',
+            'slide5.html',
+            'slide6.html',
+            'slide7.html',
+            'slide8.html',
+            'slide9.html',
+            'slide10.html'
+        ];
+
+        async function loadAllSlides() {
+            const container = document.getElementById('allSlides');
+            const loading = document.getElementById('loading');
+            const instructions = document.getElementById('printInstructions');
+            
+            try {
+                for (let i = 0; i < slides.length; i++) {
+                    const response = await fetch(`slides/${slides[i]}`);
+                    const content = await response.text();
+                    
+                    // Create slide container
+                    const slideDiv = document.createElement('div');
+                    slideDiv.className = 'slide-container';
+                    slideDiv.innerHTML = `
+                        <div class="max-w-6xl mx-auto w-full">
+                            ${content}
+                        </div>
+                    `;
+                    
+                    container.appendChild(slideDiv);
+                    
+                    // Update loading progress
+                    loading.innerHTML = `
+                        <h2 class="text-2xl font-bold text-blue-600 mb-4">Loading Slide ${i + 1} of ${slides.length}...</h2>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${((i + 1) / slides.length) * 100}%"></div>
+                        </div>
+                        <p class="text-gray-600">Please wait while all slides are loaded with LaTeX equations...</p>
+                    `;
+                }
+                
+                // Hide loading, show slides and instructions
+                loading.style.display = 'none';
+                container.style.display = 'block';
+                instructions.style.display = 'block';
+                
+                // Render all MathJax equations
+                if (window.MathJax && MathJax.typesetPromise) {
+                    await MathJax.typesetPromise([container]);
+                }
+                
+                console.log('All slides loaded successfully!');
+                
+            } catch (error) {
+                console.error('Error loading slides:', error);
+                loading.innerHTML = `
+                    <h2 class="text-2xl font-bold text-red-600 mb-4">Error Loading Slides</h2>
+                    <p class="text-gray-600">Please make sure the HTTP server is running at localhost:8000</p>
+                `;
+            }
+        }
+        
+        // If MathJax is not loaded, load slides anyway
+        setTimeout(() => {
+            if (!window.MathJax) {
+                loadAllSlides();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
